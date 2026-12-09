@@ -190,6 +190,8 @@ ddns4-update.sh
 ddns4-update.sh --config /path/to/ddns4.conf
 ```
 
+複数の FQDN を更新するときは、FQDN ごとに設定ファイルを分け、設定ごとに 1 本ずつ動かしてください。キャッシュは FQDN ごとに分かれる（`/tmp/ddns{4,6}-update-<FQDN>.cache`）ので、互いに干渉しません。定期実行するには、インストールされた plist を複製して `Label` を別の名前にし、`ProgramArguments` に `--config /path/to/other.conf` を足します。
+
 ログを確認：
 
 ```bash

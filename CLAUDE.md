@@ -12,7 +12,7 @@ macOS 向け Dynamic DNS アップデーター。IPv6 SLAAC `autoconf secured`�
 
 1. 設定読み込み（ddns6 は `~/.config/macos-ddns6/ddns6.conf` or `/etc/macos-ddns6/ddns6.conf`、ddns4 は同じ場所の `ddns4.conf`。例は `ddns6.conf.example` / `ddns4.conf.example`）
 2. アドレス検出。ddns6 は `lib/ipv6-addr.sh` の `get_ipv6_addr()` が **ローカルの `ifconfig`** から検出。ddns4 は `lib/ipv4-addr.sh` の `get_ipv4_addr()` が **外部エンドポイント `https://checkip.amazonaws.com`** を curl で問い合わせる（その応答がそのまま A レコードに書かれるため、可用性・信頼の面で外部依存が 1 つ増える点に注意）
-3. キャッシュ比較（ddns6 は `/tmp/ddns6-update.cache`、ddns4 は `/tmp/ddns4-update.cache`）。この固定 `/tmp` パスの内容を無条件に信頼し、一致すれば即終了する。daemon モードでは root がこの固定パスへ書き込む
+3. キャッシュ比較（ddns6 は `/tmp/ddns6-update-<FQDN>.cache`、ddns4 は `/tmp/ddns4-update-<FQDN>.cache`。FQDN ごとに分かれるので、設定ファイルを分けて複数の FQDN を更新しても互いに干渉しない）。この固定 `/tmp` パスの内容を無条件に信頼し、一致すれば即終了する。daemon モードでは root がこの固定パスへ書き込む
 4. `providers/<DNS_PROVIDER>.sh` をロードし、`dns_get_current()` / `dns_update()` を呼び出し
 
 **プロバイダプラグイン**: `providers/` 配下に `dns_get_current()` と `dns_update()` の 2 関数を実装するシェルスクリプトを置く。現在は `gcloud.sh`（Google Cloud DNS）のみ。ddns6 / ddns4 は同じプロバイダ層を共有する。
