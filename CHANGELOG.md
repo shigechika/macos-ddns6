@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/shigechika/macos-ddns6/compare/v1.0.1...v1.1.0) (2026-12-09)
+
+
+### Features
+
+* keep the local cache per FQDN for multi-FQDN setups ([#17](https://github.com/shigechika/macos-ddns6/issues/17)) ([572a975](https://github.com/shigechika/macos-ddns6/commit/572a9757c7d56a96043c8aaea791b7dc76f5a008))
+
 ## [1.0.1](https://github.com/shigechika/macos-ddns6/compare/v1.0.0...v1.0.1) (2026-07-12)
 
 
