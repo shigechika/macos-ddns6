@@ -190,6 +190,8 @@ ddns4-update.sh
 ddns4-update.sh --config /path/to/ddns4.conf
 ```
 
+To update more than one FQDN, give each its own config and run one instance per config. The local cache is kept per FQDN (`/tmp/ddns{4,6}-update-<FQDN>.cache`), so instances do not interfere. To schedule an extra instance, copy the installed plist, give it a unique `Label`, and add `--config /path/to/other.conf` to `ProgramArguments`.
+
 Check the log:
 
 ```bash

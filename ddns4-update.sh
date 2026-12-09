@@ -47,7 +47,11 @@ DNS_PROVIDER="${DNS_PROVIDER:-gcloud}"
 DNS_TYPE="${DNS_TYPE:-A}"
 DNS_TTL="${DNS_TTL:-300}"
 LOG_TAG="ddns4"
-CACHE_FILE="/tmp/ddns4-update.cache"
+# One cache per record, so several configs (one per FQDN) never share a cache.
+# Always assigned here, never read from the environment.
+_fqdn_key="${DNS_FQDN%.}"
+_fqdn_key="${_fqdn_key//[^A-Za-z0-9.-]/_}"
+CACHE_FILE="/tmp/ddns4-update-${_fqdn_key}.cache"
 
 export GOOGLE_APPLICATION_CREDENTIALS="${GOOGLE_APPLICATION_CREDENTIALS:-}"
 
